@@ -6,7 +6,7 @@ This repository contains a fully reproducible data processing pipeline for a syn
 
 Starting from raw local CSV files, the repository produces cleaned datasets and a summary analytical report using an automated pipeline. All outputs can be regenerated from a clean clone of this repository.
 
-## Repository structure
+## 2. Repository structure
 
 project/
     data/
@@ -55,7 +55,7 @@ pip install -r requirements.txt
 
 The project was developed using Python 3.11.9 and standard data analysis libraries (pandas, pyarrow).
 
-## Running the pipeline
+## 5. Running the pipeline
 
 The entire workflow is automated using a Makefile.
 To generate all outputs run: 
@@ -79,7 +79,7 @@ To remove generated outputs run:
 make -f workflows/Makefile clean
 ```
 
-## Data cleaning and processing decisions
+## 6. Data cleaning and processing decisions
 
 The cleaning pipeline performs the following operations:
 
@@ -95,7 +95,7 @@ The cleaning pipeline performs the following operations:
 
 Processed data is saved in both CSV (human-readable) and Parquet (efficient columnar storage) formats.
 
-## File integrity verification
+## 7. File integrity verification
 
 To ensure raw dataset integrity, SHA-256 checksums were generated.
 
@@ -106,7 +106,7 @@ sha256sum -c data/raw/checksums.sha256
 
 This confirms that raw files have not been modified or corrupted.
 
-## Known limitations
+## 8. Known limitations
 
 The dataset is synthetic and intended for instructional purposes.
 
@@ -116,7 +116,7 @@ Missing values are handled using a simple policy (drop or replace, depending on 
 
 No external validation against real-world sources is performed.
 
-## Versioning and release
+## 9. Versioning and release
 
 This project is version-controlled using Git.
 Development included feature branching and incremental commits.
@@ -126,7 +126,7 @@ v1.0
 
 Refer to CHANGELOG.md for a summary of changes.
 
-## Internal Use and Citation
+## 10. Internal Use and Citation
 
 This repository is intended for internal academic use only.
 The raw dataset must not be distributed externally.

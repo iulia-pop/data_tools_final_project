@@ -1,10 +1,13 @@
 from pathlib import Path
+from datetime import datetime
 import pandas as pd
 
 PROCESSED_DIR = Path("data/processed")
 REPORTS_DIR = Path("reports")
 
 REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+
+
 
 # load the clean dataset
 def load_data():
@@ -32,6 +35,9 @@ def generate_summary(df):
     # Missing values
     summary["missing_values"] = df.isna().sum()
 
+    # average value per year
+    summary["avg_value_per_year"] = df.groupby("year")["value"].mean()
+
     return summary
 
 
@@ -40,6 +46,8 @@ def save_report(summary):
 
     with open(report_path, "w") as f:
         f.write("# Data Summary Report\n\n")
+
+        f.write(f"Report generated on: {datetime.now()}\n\n")
 
         f.write("## Overview\n")
         f.write(f"- Total records: {summary['total_records']}\n")
@@ -59,7 +67,11 @@ def save_report(summary):
 
         f.write("## Missing Values per Column\n")
         f.write(summary["missing_values"].to_markdown())
-        f.write("\n")
+        f.write("\n\n")
+
+        f.write("## Average Value per Year\n")
+        f.write(summary["avg_value_per_year"].to_markdown())
+        f.write("\n\n")
 
     print(f"Report saved to {report_path}")
 
