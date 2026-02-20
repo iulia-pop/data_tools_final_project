@@ -151,6 +151,16 @@ def clean_data(df):
 	print("-------------------------------------------- Finish cleaning process")
 	return df
 
+def save_outputs(df):
+
+    csv_path = PROCESSED_DIR / "cleaned_data.csv"
+    parquet_path = PROCESSED_DIR / "cleaned_data.parquet"
+
+    df.to_csv(csv_path, index=False)
+    df.to_parquet(parquet_path, index=False)
+
+    print("Saved cleaned CSV and Parquet")
+
 def main():
 	print("Starting cleaning pipeline...")
 
@@ -161,7 +171,7 @@ def main():
 
 	df = clean_data(df)
 
-	#save_outputs(df)
+	save_outputs(df)
 
 	print("Cleaning complete.")
 
