@@ -1,5 +1,7 @@
 # Data Summary Report
 
+Report generated on: 2026-02-20 16:20:07.332053
+
 ## Overview
 - Total records: 2126
 - Unique categories: 8
@@ -47,3 +49,9 @@
 | department |  998 |
 | priority   | 1038 |
 | year       |    0 |
+## Average Value per Year
+|   year |   value |
+|-------:|--------:|
+|   2022 | 590.357 |
+|   2023 | 677.59  |
+
