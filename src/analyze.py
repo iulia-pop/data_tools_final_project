@@ -38,6 +38,9 @@ def generate_summary(df):
     # average value per year
     summary["avg_value_per_year"] = df.groupby("year")["value"].mean()
 
+    # top categories by number of values
+    summary["top_categories"] = df["category"].value_counts().head(3)
+
     return summary
 
 
@@ -71,6 +74,10 @@ def save_report(summary):
 
         f.write("## Average Value per Year\n")
         f.write(summary["avg_value_per_year"].to_markdown())
+        f.write("\n\n")
+
+        f.write("## Top 3 Categories\n")
+        f.write(summary["top_categories"].to_markdown())
         f.write("\n\n")
 
     print(f"Report saved to {report_path}")
